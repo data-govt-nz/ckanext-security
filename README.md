@@ -26,6 +26,7 @@ disclose whether or not that email address exists in the DB
 > **4.2.0 and CKAN 2.10**: 4.2.0 adds CKAN 2.11 support. The CKAN 2.9/2.10 code paths are retained but are **currently untested** in this release. If you run 2.10 (or 2.9) and hit problems after upgrading, please downgrade to [4.1.1](https://github.com/data-govt-nz/ckanext-security/releases/tag/4.1.1) and open an issue.
 >
 > 4.2.0 also changes password validation: the minimum length now defaults to 8 (set `ckanext.security.min_password_length` to keep a longer minimum) and validator error messages have changed.
+>
 > **CKAN 2.11.7 and 2.12.1** check the CSRF token when logging in ([GHSA-3h7g-fpc6-9vc9](https://github.com/ckan/ckan/security/advisories/GHSA-3h7g-fpc6-9vc9)). This plugin's login form only includes it from 4.2.1. With earlier versions, every login fails with "The CSRF token is missing". If you override `user/snippets/login_form.html` in your own theme, add `{{ h.csrf_input() }}` there too.
 
 **Please note**:
